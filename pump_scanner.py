@@ -1,20 +1,4 @@
 #!/usr/bin/env python3
-"""
-Pump Scanner 4H - Bullish Engulfing -> Telegram
-
-Universe : top 500 alts by market cap (CoinGecko), tanpa BTC/ETH/stablecoin/wrapped,
-           termasuk micro cap. Tiap coin di-map ke exchange spot USDT pertama yang
-           listing (binance -> bybit -> bitget -> mexc -> gate -> kucoin).
-Trigger  : candle 4H yang BARU close = bullish engulfing (body-to-body)
-           + filter "naik kenceng" (gain %, lonjakan volume, ukuran body, wick).
-Alert    : Telegram, sekali per candle per coin (dedup disimpan di sent_alerts.json).
-
-Jalankan:
-  python pump_scanner.py                    # loop terus, scan tiap candle 4H close
-  python pump_scanner.py --once             # scan candle 4H terakhir sekarang (test)
-  python pump_scanner.py --once --dry-run   # print ke terminal, gak kirim Telegram
-  python pump_scanner.py --test-telegram    # kirim pesan tes
-"""
 from __future__ import annotations
 
 import argparse
